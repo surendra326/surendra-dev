@@ -1,34 +1,41 @@
 'use client';
 
-import { UserCheck, Award, GraduationCap, CheckCircle2, Zap, Shield, CreditCard, Cpu } from 'lucide-react';
+import { UserCheck, Award, GraduationCap, CheckCircle2, Zap, Shield, Smartphone, Layers, Users, Cpu } from 'lucide-react';
 import { resumeData } from '@/data/resumeData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 
 export default function Summary() {
   const pillars = [
     {
-      icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />,
-      title: 'Full Stack Web Engineering',
-      description: '4+ years building scalable SaaS web applications with PHP Laravel, Next.js, Inertia.js, CodeIgniter, React.js, and Node.js.'
+      icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />,
+      title: 'Enterprise ERP Architecture',
+      description: 'Engineering HRMS & Payroll, Multi-Warehouse Inventory, Hospital HMS, and College management systems with RBAC and multi-branch sync.'
     },
     {
-      icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />,
-      title: 'ERP & DMS Automation',
-      description: 'Expertise in distribution management systems, automating invoicing workflows to eliminate 35% of manual administrative effort.'
+      icon: <Users className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />,
+      title: 'Custom CRM & Sales Pipelines',
+      description: 'Specialist in Real Estate CRM, automated multi-channel lead capture, WhatsApp Cloud API follow-ups, and deal stage analytics.'
     },
     {
-      icon: <CreditCard className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />,
-      title: 'Payment Gateway & AI APIs',
-      description: 'Specialist in Stripe payment integrations, OpenAI/Claude/Gemini AI tools, custom webhooks, and RESTful API engineering.'
+      icon: <Smartphone className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" />,
+      title: 'React Native Mobile Apps',
+      description: 'Cross-platform iOS and Android apps with 60fps native feel, GPS geo-attendance clock-in, barcode scanners, and offline-first SQLite sync.'
     },
     {
-      icon: <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />,
-      title: 'Database & Security Optimization',
-      description: 'Hands-on experience tuning MySQL queries for high concurrency, designing robust SQL schemas, and implementing RBAC security.'
+      icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />,
+      title: 'High-Scale Web Apps & AI',
+      description: 'Building high-concurrency SaaS with PHP Laravel, Next.js, Inertia.js, Stripe international payments, and OpenAI/Claude/Gemini AI APIs.'
     }
   ];
 
-  const softSkills = ['Technical Leadership', 'Team Collaboration', 'Problem Solving', 'Agile / Jira', 'Client Relations'];
+  const softSkills = [
+    'System Architecture',
+    'ERP / CRM Workflow Design',
+    'React Native Mobile Dev',
+    'Technical Leadership',
+    'Client Demos & Relations',
+    'Agile / Jira Sprints'
+  ];
 
   return (
     <section id="about" className="py-16 sm:py-24 relative bg-[#070b14]/70 border-t border-b border-slate-900">
@@ -43,10 +50,10 @@ export default function Summary() {
         <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-lg">
             <UserCheck className="w-3.5 h-3.5 text-cyan-400" />
-            About & Summary
+            About & Core Strengths
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-100 tracking-tight">
-            Architecting High-Performance Web Solutions
+            Architecting Robust Enterprise & Mobile Solutions
           </h2>
           <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
             {resumeData.personal.summary}
@@ -58,7 +65,7 @@ export default function Summary() {
           {pillars.map((pillar, idx) => (
             <div
               key={idx}
-              className="glass-card p-5 sm:p-6 rounded-3xl space-y-3 sm:space-y-4 border-slate-800 hover:border-indigo-500/50 transition-all duration-300 group"
+              className="glass-card p-5 sm:p-6 rounded-3xl space-y-3 sm:space-y-4 border-slate-800 hover:border-indigo-500/50 transition-all duration-300 group shadow-lg"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
                 {pillar.icon}
@@ -88,16 +95,16 @@ export default function Summary() {
 
             <div className="space-y-1 pt-3 sm:pt-4 lg:pt-0">
               <div className="text-2xl sm:text-4xl font-black bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-                <AnimatedCounter value="32+" duration={2200} />
+                <AnimatedCounter value="38+" duration={2200} />
               </div>
               <div className="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">
-                Live Projects Delivered
+                Enterprise & Web Projects
               </div>
             </div>
 
             <div className="space-y-1 pt-3 sm:pt-4 lg:pt-0">
               <div className="text-2xl sm:text-4xl font-black bg-gradient-to-r from-emerald-400 to-indigo-400 bg-clip-text text-transparent">
-                <AnimatedCounter value="35%" duration={2400} />
+                <AnimatedCounter value="40%" duration={2400} />
               </div>
               <div className="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">
                 Manual Effort Reduced
@@ -120,7 +127,7 @@ export default function Summary() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
           {/* Education Box */}
-          <div className="lg:col-span-5 glass-card p-5 sm:p-8 rounded-3xl border-slate-800 flex items-center gap-4 sm:gap-5">
+          <div className="lg:col-span-5 glass-card p-5 sm:p-8 rounded-3xl border-slate-800 flex items-center gap-4 sm:gap-5 shadow-xl">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 via-cyan-500 to-emerald-500 text-slate-950 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-500/20">
               <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
@@ -138,10 +145,10 @@ export default function Summary() {
           </div>
 
           {/* Soft Skills & Leadership */}
-          <div className="lg:col-span-7 glass-card p-5 sm:p-8 rounded-3xl border-slate-800 space-y-3 sm:space-y-4 flex flex-col justify-center">
+          <div className="lg:col-span-7 glass-card p-5 sm:p-8 rounded-3xl border-slate-800 space-y-3 sm:space-y-4 flex flex-col justify-center shadow-xl">
             <div className="text-[10px] sm:text-xs uppercase tracking-wider font-bold text-indigo-400 flex items-center gap-2">
               <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400" />
-              Leadership & Professional Strengths
+              Leadership & Engineering Strengths
             </div>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {softSkills.map((skill, i) => (

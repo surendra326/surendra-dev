@@ -1,8 +1,9 @@
-import Navbar from '@/components/Navbar';
+/*  */import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Services from '@/components/Services';
+import Projects from '@/components/Projects';
 import Summary from '@/components/Summary';
 import Experience from '@/components/Experience';
-import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -17,14 +18,17 @@ export default function Home() {
       {/* Hero Section */}
       <Hero />
 
+      {/* Core Engineering Solutions & Services (ERP, CRM, Mobile Apps, Web Apps) */}
+      <Services />
+
+      {/* Projects Showcase & Enterprise Systems */}
+      <Projects />
+
       {/* About & Summary Section */}
       <Summary />
 
       {/* Work Experience Timeline */}
       <Experience />
-
-      {/* Projects Showcase */}
-      <Projects />
 
       {/* Skills Matrix */}
       <Skills />

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surendra Kumar - Resume</title>
+    <!-- Google Fonts: Inter for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Classic Executive Styling */
+        :root {
+            --text-dark: #111827;     /* Slate 900 (Near Black) */
+            --text-main: #374151;     /* Slate 700 (Dark Gray) */
+            --border-dark: #111827;   /* Slate 900 for Section Borders */
+            --border-light: #e5e7eb;  /* Slate 200 for Project Dividers */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Neutral grey background for screen viewing */
+            color: var(--text-main);
+            line-height: 1.45;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Screen Action Panel */
+        .action-panel {
+            width: 210mm;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .print-btn {
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s ease;
+        }
+
+        .print-btn:hover {
+            background-color: #374151;
+        }
+
+        /* A4 Page Layout */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: #ffffff;
+            padding: 18mm 18mm; /* Clean standard margins */
+            margin-bottom: 25px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* Centered Header */
+        .resume-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contact-info {
+            font-size: 0.82rem;
+            color: var(--text-main);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 8px;
+        }
+
+        .contact-info span, .contact-info a {
+            color: var(--text-main);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section Headings */
+        .section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 2px;
+            margin-bottom: 8px;
+        }
+
+        /* Summary */
+        .summary-text {
+            font-size: 0.82rem;
+            text-align: justify;
+            color: var(--text-main);
+        }
+
+        /* Technical Skills List */
+        .skills-list {
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .skill-group {
+            margin-bottom: 4px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            display: inline;
+        }
+
+        /* Experience Elements (Two-column layout) */
+        .experience-item {
+            margin-bottom: 12px;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .item-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .item-title span {
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        .bullets-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullets-list li {
+            font-size: 0.82rem;
+            color: var(--text-main);
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 2px;
+            text-align: justify;
+        }
+
+        .bullets-list li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            color: var(--text-dark);
+        }
+
+        /* Projects Section */
+        .project-item {
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 8px;
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .project-meta-line {
+            font-size: 0.8rem;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .project-meta-line strong {
+            color: var(--text-dark);
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.85rem;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .edu-title span {
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        /* Page Numbering / Footer */
+        .page-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-light);
+            padding-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: #9ca3af;
+        }
+
+        /* Printing Adjustments */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                padding: 0;
+                margin: 0;
+            }
+
+            .action-panel {
+                display: none;
+            }
+
+            .page {
+                width: 210mm;
+                height: 297mm;
+                padding: 15mm 15mm;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                page-break-after: always;
+                box-sizing: border-box;
+            }
+
+            .page:last-child {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Print Action -->
+    <div class="action-panel">
+        <button class="print-btn" onclick="window.print()">
+            Save PDF / Print
+        </button>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page">
+        <!-- Centered Header -->
+        <header class="resume-header">
+            <h1 class="name">Surendra Kumar</h1>
+            <div class="contact-info">
+                <span>Lucknow, UP, India</span> | 
+                <span>+91 6307220490</span> | 
+                <a href="mailto:surendrakr1212@gmail.com">surendrakr1212@gmail.com</a> | 
+                <a href="https://linkedin.com/in/surendra-kumar-b47599218" target="_blank">linkedin.com/in/surendra-kumar-b47599218</a> | 
+                <a href="https://github.com/surendrakumar" target="_blank">github.com/surendrakumar</a>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                Accomplished Full Stack & AI Software Engineer with <strong>4+ years of professional expertise</strong> in architecting high-concurrency SaaS applications, enterprise ERPs, and customer AI platform integrations. Highly proficient in <strong>PHP Laravel, React.js, Inertia.js, Next.js, and Node.js</strong> architectures. Proven history of optimizing database performance, implementing secure payment structures (Stripe, Razorpay), and constructing granular Role-Based Access Control (RBAC) pipelines. Strong engineering background focused on system efficiency, delivering 32+ projects, and reducing manual operational overheads by 35%.
+            </p>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-list">
+                <div class="skill-group">
+                    <h3 class="skill-title">Backend & AI Frameworks:</h3> PHP, Laravel, Inertia.js, Node.js, CodeIgniter, RESTful APIs, OpenAI/Claude/Gemini APIs Integration
+                </div>
+                <div class="skill-group">
+                    <h3 class="skill-title">Frontend Technologies:</h3> React.js, Next.js, JavaScript (ES6+), Alpine.js, HTML5, CSS3, Tailwind CSS, Bootstrap, jQuery
+                </div>
+                <div class="skill-group">
+                    <h3 class="skill-title">Databases & Query Tuning:</h3> MySQL, MongoDB, Relational Schema Design, SQL Indexing & Query Performance Optimization
+                </div>
+                <div class="skill-group">
+                    <h3 class="skill-title">DevOps & Tooling:</h3> Git, GitHub, GitLab, Bitbucket, Docker, Composer, NPM, Agile/Scrum Methodologies, Jira
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="item-row">
+                    <h3 class="item-title">Full-Stack & AI Developer • <span>Jamtech Technologies Pvt. Ltd.</span></h3>
+                    <span class="item-meta">2024 – Present | Lucknow, India</span>
+                </div>
+                <ul class="bullets-list">
+                    <li>Architected and integrated scalable AI features utilizing OpenAI, Claude, and Gemini API endpoints for intelligent content automation.</li>
+                    <li>Led the end-to-end full-stack engineering of enterprise SaaS platforms using Next.js, React.js, Inertia.js, and Laravel.</li>
+                    <li>Designed secure Role-Based Access Control (RBAC) frameworks to manage complex user permission models in multi-tenant environments.</li>
+                    <li>Optimized database schemas and indexes, reducing MySQL query execution times and server load by 25%.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-row">
+                    <h3 class="item-title">Software Engineer • <span>Wismad Consulting Pvt. Ltd.</span></h3>
+                    <span class="item-meta">May 2023 – Jun 2024 | India</span>
+                </div>
+                <ul class="bullets-list">
+                    <li>Developed high-performance backend modules and database schemas for real estate marketplaces, LMS, and e-commerce platforms.</li>
+                    <li>Integrated Stripe APIs to securely process subscriptions, refunds, and multi-currency transactions.</li>
+                    <li>Engineered administrative control panels with integrated data visualization tools for analytics and metric reporting.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-row">
+                    <h3 class="item-title">Software Engineer • <span>WebVire Software Solutions</span></h3>
+                    <span class="item-meta">Mar 2022 – May 2023 | India</span>
+                </div>
+                <ul class="bullets-list">
+                    <li>Designed MVC-compliant backend APIs in Laravel and CodeIgniter and built interactive user interfaces using JavaScript/jQuery.</li>
+                    <li>Utilized Git version control to manage production releases, participate in code reviews, and maintain clean deploy workflows.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <span>Surendra Kumar</span>
+            <span>Page 1 of 2</span>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+        <!-- Selected Projects -->
+        <section class="section">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <!-- Togoparts -->
+            <div class="project-item">
+                <div class="item-row">
+                    <h3 class="item-title">Togoparts (Singapore's Largest Cycling Portal & E-Commerce)</h3>
+                    <a href="https://www.togoparts.com/home" target="_blank" class="item-meta">togoparts.com/home</a>
+                </div>
+                <ul class="bullets-list">
+                    <li>Developed and scaled Singapore's largest cycling portal, cycling marketplace, and event tracking system in Laravel.</li>
+                    <li>Implemented virtual event leaderboard ranking systems, event tracking modules, and secure Stripe billing payment pathways.</li>
+                </ul>
+                <div class="project-meta-line"><strong>Tech Stack:</strong> Laravel, Stripe API, MySQL, RESTful APIs, JavaScript, jQuery</div>
+            </div>
+
+            <!-- Pakka Portal -->
+            <div class="project-item">
+                <div class="item-row">
+                    <h3 class="item-title">Pakka Portal (Enterprise Distribution ERP)</h3>
+                    <a href="https://portal.pakka.com" target="_blank" class="item-meta">portal.pakka.com</a>
+                </div>
+                <ul class="bullets-list">
+                    <li>Engineered an enterprise Distribution Management System (DMS) ERP to manage supply chain logistics, inventory, and ledgers.</li>
+                    <li>Automated invoicing and dispatch workflows using Laravel and React, <strong>reducing manual administrative efforts by 35%</strong>.</li>
+                </ul>
+                <div class="project-meta-line"><strong>Tech Stack:</strong> Laravel, Inertia.js, React.js, MySQL, REST APIs</div>
+            </div>
+
+            <!-- Wynconnect CRM -->
+            <div class="project-item">
+                <div class="item-row">
+                    <h3 class="item-title">Wynconnect CRM (Enterprise Lead Automation)</h3>
+                    <a href="https://wynconnect.in" target="_blank" class="item-meta">wynconnect.in</a>
+                </div>
+                <ul class="bullets-list">
+                    <li>Created a custom corporate CRM platform utilizing MVC architecture to automate sales pipelines and customer communication.</li>
+                    <li>Configured role-based security structures (RBAC) and built automated email/SMS lead follow-up campaign pipelines.</li>
+                </ul>
+                <div class="project-meta-line"><strong>Tech Stack:</strong> CodeIgniter, PHP, MySQL, RBAC, jQuery, SMS APIs</div>
+            </div>
+
+            <!-- Lawrence Classes -->
+            <div class="project-item">
+                <div class="item-row">
+                    <h3 class="item-title">Lawrence Classes (High-Concurrency LMS)</h3>
+                    <a href="https://lawrenceclasses.in" target="_blank" class="item-meta">lawrenceclasses.in</a>
+                </div>
+                <ul class="bullets-list">
+                    <li>Built an interactive educational platform with a custom real-time examination engine and results analytics dashboard.</li>
+                    <li>Optimized SQL indexing and query parameters to handle thousands of concurrent student submissions during peak exam hours.</li>
+                </ul>
+                <div class="project-meta-line"><strong>Tech Stack:</strong> Laravel, MySQL, REST APIs, Tailwind CSS, JavaScript</div>
+            </div>
+
+            <!-- FlexiStay -->
+            <div class="project-item">
+                <div class="item-row">
+                    <h3 class="item-title">FlexiStay (Singapore Rental Property Management)</h3>
+                    <a href="https://flexistay.com.sg" target="_blank" class="item-meta">flexistay.com.sg</a>
+                </div>
+                <ul class="bullets-list">
+                    <li>Engineered a flexible short & long-term rental property management platform with calendar sync and booking management.</li>
+                    <li>Integrated Stripe API payment workflows and interactive rental application processing modules.</li>
+                </ul>
+                <div class="project-meta-line"><strong>Tech Stack:</strong> Laravel, Stripe API, MySQL, Alpine.js, Bootstrap</div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-item">
+                <h3 class="edu-title">Bachelor of Computer Applications (BCA) • <span>Graduated</span></h3>
+                <span class="item-meta">Graduation Year: 2018</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <span>Surendra Kumar</span>
+            <span>Page 2 of 2</span>
+        </div>
+    </div>
+
+</body>
+</html>

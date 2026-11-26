@@ -1,14 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Mail, Phone, MapPin, Sparkles, Code2, Award, ExternalLink, Cpu, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Mail, Phone, MapPin, Sparkles, Code2, Award, ExternalLink, Cpu, ShieldCheck, Zap, Smartphone, Layers } from 'lucide-react';
 import { resumeData } from '@/data/resumeData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 
 export default function Hero() {
   const highlights = [
-    { icon: <Cpu className="w-3.5 h-3.5 text-cyan-400" />, label: 'AI APIs (OpenAI/Claude/Gemini)' },
-    { icon: <Zap className="w-3.5 h-3.5 text-emerald-400" />, label: '35% Automated Invoicing ERP' },
+    { icon: <Layers className="w-3.5 h-3.5 text-cyan-400" />, label: 'Enterprise ERPs & Custom CRMs' },
+    { icon: <Smartphone className="w-3.5 h-3.5 text-amber-400" />, label: 'React Native iOS & Android Apps' },
+    { icon: <Cpu className="w-3.5 h-3.5 text-emerald-400" />, label: 'AI APIs (OpenAI/Claude/Gemini)' },
     { icon: <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />, label: 'Stripe Gateway & Enterprise RBAC' },
   ];
 
@@ -31,7 +32,7 @@ export default function Hero() {
             {/* Top Status Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-indigo-950/80 border border-indigo-500/35 text-indigo-300 text-[11px] sm:text-xs md:text-sm font-semibold backdrop-blur-md shadow-lg shadow-indigo-500/5">
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 animate-spin shrink-0" style={{ animationDuration: '8s' }} />
-              <span className="tracking-wide">Senior Full Stack & AI Software Engineer</span>
+              <span className="tracking-wide">Senior Full Stack, Enterprise ERP/CRM & Mobile App Developer</span>
             </div>
 
             {/* Main Heading */}
@@ -40,14 +41,14 @@ export default function Hero() {
                 Hi, I'm <span className="bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">{resumeData.personal.name}</span>
               </h1>
               <p className="text-base sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-slate-200 via-indigo-200 to-cyan-200 bg-clip-text text-transparent tracking-wide">
-                Senior PHP Laravel & Full Stack Developer
+                Senior Full Stack & Mobile App Developer
               </p>
             </div>
 
-            {/* Articulate Executive Bio Paragraph */}
+            {/* Executive Bio Paragraph */}
             <div className="space-y-3">
               <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-normal">
-                Senior Software Engineer (4+ Yrs Exp) specializing in high-concurrency web applications, AI integrations, enterprise ERPs, and custom SaaS platforms built with <strong className="text-slate-100 font-semibold">PHP Laravel, Next.js, Inertia.js, React.js, and Node.js</strong>.
+                Senior Full Stack & Mobile App Engineer (4+ Yrs Exp) specializing in high-concurrency web applications, <strong className="text-slate-100 font-semibold">Enterprise ERPs (HRMS, Warehouse, Hospital HMS)</strong>, custom CRMs, and <strong className="text-cyan-300 font-semibold">React Native (iOS & Android)</strong> mobile apps built with <strong className="text-slate-100 font-semibold">PHP Laravel, Next.js, and React</strong>.
               </p>
               <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-normal">
                 Proven engineering lead across high-impact production platforms — including{' '}
@@ -101,18 +102,18 @@ export default function Hero() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-3 sm:pt-4">
               <a
-                href="#projects"
+                href="#services"
                 className="flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
               >
-                <span>View Live Projects</span>
+                <span>Explore Solutions & ERPs</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
-                href="#contact"
+                href="#projects"
                 className="flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-slate-200 hover:text-cyan-300 hover:border-cyan-500/50 font-semibold text-sm backdrop-blur-md transition-all duration-300"
               >
-                <span>Get In Touch</span>
+                <span>View Portfolio & Apps</span>
               </a>
             </div>
           </div>
@@ -129,7 +130,7 @@ export default function Hero() {
               <div className="relative w-full h-64 sm:h-72 md:h-80 rounded-2xl overflow-hidden border-2 border-indigo-500/30 shadow-2xl group bg-slate-950">
                 <Image
                   src="/surendra-kumar.jpg"
-                  alt="Surendra Kumar - Senior Full Stack Developer"
+                  alt="Surendra Kumar - Senior Full Stack & Mobile App Developer"
                   fill
                   sizes="(max-width: 768px) 100vw, 450px"
                   priority

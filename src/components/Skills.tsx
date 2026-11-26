@@ -1,6 +1,6 @@
 'use client';
 
-import { Code2, Server, Database, Wrench, CheckCircle2 } from 'lucide-react';
+import { Code2, Server, Database, Wrench, CheckCircle2, Smartphone, Layers } from 'lucide-react';
 import { resumeData } from '@/data/resumeData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 
@@ -10,8 +10,12 @@ export default function Skills() {
       case 0:
         return <Server className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400" />;
       case 1:
-        return <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />;
+        return <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />;
       case 2:
+        return <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />;
+      case 3:
+        return <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />;
+      case 4:
         return <Database className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />;
       default:
         return <Wrench className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />;

@@ -27,6 +27,9 @@ export default function JsonLd() {
     },
     knowsAbout: [
       'PHP Laravel Web Development',
+      'React Native Mobile App Development (iOS & Android)',
+      'Enterprise ERP Development (HRMS, Warehouse, HMS)',
+      'Custom CRM & Real Estate CRM Pipelines',
       'Freelance Web Development in Lucknow',
       'Website Developer in Bhadohi',
       'Web Development Company in Varanasi',

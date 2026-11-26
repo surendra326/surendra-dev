@@ -233,12 +233,32 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300">Subject</label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-bold text-slate-300">Subject</label>
+                      <span className="text-[10px] text-slate-400">Select quick topic:</span>
+                    </div>
+                    {/* Quick Selection Pills */}
+                    <div className="flex flex-wrap gap-1.5 pb-1">
+                      {['Enterprise ERP', 'Custom CRM', 'React Native App', 'Web App / SaaS', 'Hire Developer'].map((tag) => (
+                        <button
+                          type="button"
+                          key={tag}
+                          onClick={() => setFormData(prev => ({ ...prev, subject: `${tag} Inquiry` }))}
+                          className={`text-[10px] sm:text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                            formData.subject.includes(tag)
+                              ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 font-bold'
+                              : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                          }`}
+                        >
+                          {tag}
+                        </button>
+                      ))}
+                    </div>
                     <input
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="Project Inquiry / Full Stack Role"
+                      placeholder="Project Inquiry / Enterprise ERP / Mobile App"
                       className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-[#25D366] transition-colors"
                     />
                   </div>

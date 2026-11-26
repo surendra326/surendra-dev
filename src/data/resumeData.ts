@@ -11,13 +11,15 @@ export interface ExperienceItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  domain: string;
-  url: string;
+  domain?: string;
+  url?: string;
   description: string;
-  category: 'ERP & DMS' | 'EdTech' | 'E-Commerce' | 'Real Estate' | 'CRM' | 'Social & B2B' | 'AgriTech & Fintech' | 'Hospitality' | 'Healthcare' | 'All';
+  category: 'ERP & DMS' | 'CRM' | 'EdTech' | 'E-Commerce' | 'Real Estate' | 'Healthcare' | 'Social & B2B' | 'AgriTech & Fintech' | 'Hospitality' | 'All';
   impact?: string;
   techStack: string[];
   featured?: boolean;
+  isEnterprise?: boolean;
+  statusBadge?: string;
 }
 
 export interface SkillCategory {
@@ -25,10 +27,22 @@ export interface SkillCategory {
   skills: { name: string; level?: number; icon?: string }[];
 }
 
+export interface ServiceItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  iconName: string;
+  tags: string[];
+  features: string[];
+  color: string;
+}
+
 export const resumeData = {
   personal: {
     name: 'Surendra Kumar',
-    title: 'Senior PHP Laravel & Full Stack Developer',
+    title: 'Senior Full Stack & Mobile App Developer',
+    subtitle: 'Enterprise ERPs • Custom CRMs • Mobile Apps • Full Stack Web Systems',
     experienceYears: '4+',
     location: 'Lucknow • Bhadohi • Varanasi, India',
     phone: '+91 6307220490',
@@ -40,15 +54,78 @@ export const resumeData = {
       year: '2018',
       status: 'Graduated'
     },
-    bio: 'Senior Full Stack & AI Software Engineer with 4+ years of hands-on expertise engineering high-concurrency SaaS applications, enterprise ERPs, and custom AI platforms. Specialized in PHP Laravel, Next.js, Inertia.js, React.js, and Node.js architectures, delivering robust software solutions for clients across Lucknow, Bhadohi, Varanasi, and globally.',
-    summary: 'Accomplished Senior Full Stack Developer & Software Architect based in Lucknow, Bhadohi & Varanasi (Uttar Pradesh). Proven track record leading end-to-end engineering of AI-driven web systems (OpenAI, Claude, Gemini APIs), high-scale EdTech platforms (Lawrence Classes, TutorInCity, TuitionMentor), distribution management ERPs (Pakka Portal), real estate networks, and custom CRM platforms with Stripe payment processing.',
+    bio: 'Senior Full Stack & Mobile App Engineer with 4+ years of hands-on expertise building enterprise-grade software. Specialized in developing robust Enterprise ERP systems (HRMS, Inventory, School/College, Hospital HMS), Custom CRMs, and Cross-Platform Mobile Applications in React Native (iOS & Android), alongside modern web applications using PHP Laravel, Next.js, Inertia.js, React.js, and Node.js.',
+    summary: 'Accomplished Senior Full Stack Developer & Mobile App Engineer based in Lucknow, Bhadohi & Varanasi (Uttar Pradesh). Proven track record leading end-to-end engineering of high-scale Enterprise ERPs (HRMS, Inventory & Warehouse Management, School/College ERP, Hospital HMS), Custom Real Estate & Sales CRMs, cross-platform mobile apps using React Native, and live production web platforms like TutorInCity, TuitionMentor, Lawrence Classes, and Pakka DMS with Stripe & AI integrations.',
     stats: [
       { label: 'Years Experience', value: '4+' },
-      { label: 'Live Projects Delivered', value: '32+' },
-      { label: 'Manual Effort Reduced', value: '35%' },
+      { label: 'Projects Delivered', value: '35+' },
+      { label: 'Manual Effort Reduced', value: '40%' },
       { label: 'Client Satisfaction', value: '100%' },
     ]
   },
+
+  services: [
+    {
+      id: 'enterprise-erp',
+      title: 'Enterprise ERP Systems',
+      subtitle: 'Automated Operations & Multi-Branch Workflows',
+      description: 'End-to-end custom ERP solutions engineered to streamline complex business workflows, multi-warehouse stock management, employee lifecycle & billing.',
+      iconName: 'Layers',
+      tags: ['HRMS & Payroll', 'Inventory & Warehouse', 'School & College ERP', 'Hospital HMS (OPD/IPD)', 'Distribution DMS'],
+      features: [
+        'Multi-branch real-time data sync & role-based access control (RBAC)',
+        'Automated invoicing, accounting ledgers & tax compliance',
+        'Biometric & GPS geo-attendance tracking with automated payroll',
+        'Real-time stock audit, batch tracking & barcode/QR scanner integration'
+      ],
+      color: 'from-indigo-500 to-cyan-500'
+    },
+    {
+      id: 'custom-crm',
+      title: 'Custom CRM & Sales Pipelines',
+      subtitle: 'High-Conversion Lead & Client Management',
+      description: 'Tailored CRM platforms designed to capture leads across multi-channel campaigns, automate sales pipelines, and power proactive customer relationships.',
+      iconName: 'Users',
+      tags: ['Real Estate CRM', 'Sales Automation', 'WhatsApp & Email Triggers', 'Broker Networks', 'Deal Pipelines'],
+      features: [
+        'Automated multi-channel lead ingestion (Meta Ads, Google, Website forms)',
+        'WhatsApp Cloud API automated follow-up sequences & chat triggers',
+        'Site visit scheduling, client meeting logs & deal stage tracking',
+        'Performance analytics, sales representative quotas & commissions'
+      ],
+      color: 'from-cyan-500 to-emerald-500'
+    },
+    {
+      id: 'mobile-apps',
+      title: 'Mobile App Development',
+      subtitle: 'Cross-Platform iOS & Android with React Native',
+      description: 'High-performance mobile applications built with React Native and Expo, engineered with smooth 60fps UI, native device integrations, push notifications, and offline data sync.',
+      iconName: 'Smartphone',
+      tags: ['React Native', 'Expo', 'iOS & Android', 'Offline SQLite', 'Push Notifications', 'Native Hardware APIs'],
+      features: [
+        'Cross-platform mobile apps for ERP, CRM & field workforce tracking',
+        'Integrated device camera scanning (Barcode/QR code) & GPS geo-fencing',
+        'Offline-first local storage architecture with cloud REST API synchronization',
+        'Fluid animations, responsive mobile design & cross-platform publishing'
+      ],
+      color: 'from-amber-500 to-rose-500'
+    },
+    {
+      id: 'web-apps',
+      title: 'Modern Web Apps & SaaS',
+      subtitle: 'High-Concurrency Next.js & Laravel Architecture',
+      description: 'Scalable, secure, and lightning-fast web applications built with Next.js, React, Inertia.js, and PHP Laravel backed by AI APIs and payment systems.',
+      iconName: 'Globe',
+      tags: ['Next.js 15 & React 19', 'PHP Laravel', 'Inertia.js SPA', 'AI APIs (Gemini/OpenAI)', 'Stripe & Razorpay'],
+      features: [
+        'Microservices & RESTful API architecture built for high concurrency',
+        'AI-driven features using OpenAI, Claude, and Gemini API endpoints',
+        'Stripe & Razorpay international payment gateway integrations',
+        'Modern responsive UI with Tailwind CSS, SSR, and dynamic caching'
+      ],
+      color: 'from-purple-500 to-indigo-500'
+    }
+  ] as ServiceItem[],
 
   experiences: [
     {
@@ -58,14 +135,14 @@ export const resumeData = {
       location: 'Lucknow, India',
       isCurrent: true,
       highlights: [
-        'Building SaaS platforms, AI tools, and internal dashboards end to end.',
+        'Building Enterprise ERPs, SaaS platforms, AI tools, and React Native mobile applications end to end.',
         'Developing AI-driven features using OpenAI, Claude, and Gemini APIs.',
-        'Working across the full stack in Next.js, Laravel, Inertia.js, and React, from database to deployment.',
+        'Working across the full stack in Next.js, Laravel, Inertia.js, React, and React Native.',
         'Developing and maintaining Laravel-based applications with scalable backend architectures.',
         'Implemented complex role-based authentication and authorization systems (RBAC).',
         'Optimized database schemas and queries, significantly improving application performance.'
       ],
-      skills: ['Next.js', 'Laravel', 'Inertia.js', 'AI APIs (OpenAI/Claude/Gemini)', 'React.js', 'PHP', 'REST APIs', 'RBAC', 'MySQL']
+      skills: ['Laravel', 'Next.js', 'React Native (iOS & Android)', 'Inertia.js', 'AI APIs', 'React.js', 'PHP', 'REST APIs', 'RBAC', 'MySQL']
     },
     {
       company: 'Wismad Consulting Pvt. Ltd.',
@@ -95,6 +172,64 @@ export const resumeData = {
   ] as ExperienceItem[],
 
   projects: [
+    // --- 1. ENTERPRISE ERPs & CRMs (Client Systems - No Public URL) ---
+    {
+      id: 'hrms-erp',
+      title: 'HRMS – Human Resource Management System',
+      description: 'Comprehensive Enterprise HRMS engineered for workforce operations. Features biometric & GPS geo-fencing attendance tracking, multi-tier leave approval hierarchies, automated monthly payroll engine with tax calculations & payslips, employee lifecycle onboarding, and department analytics.',
+      category: 'ERP & DMS',
+      impact: 'Automated end-to-end payroll & attendance tracking for 500+ employees',
+      techStack: ['Laravel', 'React.js', 'MySQL', 'REST APIs', 'Tailwind CSS', 'PDF & Excel Export'],
+      featured: true,
+      isEnterprise: true,
+      statusBadge: 'Enterprise HRMS'
+    },
+    {
+      id: 'inventory-warehouse-erp',
+      title: 'Inventory & Warehouse Management ERP',
+      description: 'Enterprise multi-warehouse ERP system for real-time inventory visibility. Includes automated minimum-stock reorder triggers, batch/lot tracking, barcode & QR scanner support, vendor purchase orders, dispatch logistics, and multi-location transfer auditing.',
+      category: 'ERP & DMS',
+      impact: 'Reduced stock discrepancies by 40% & automated multi-branch stock audits',
+      techStack: ['Laravel', 'Inertia.js', 'React.js', 'MySQL', 'Redis', 'REST APIs'],
+      featured: true,
+      isEnterprise: true,
+      statusBadge: 'Enterprise ERP'
+    },
+    {
+      id: 'school-college-erp',
+      title: 'School & College Management ERP',
+      description: 'Unified campus management ERP for K-12 schools and higher education institutes. Covers online student admissions, automated fee payment processing with digital receipts, timetable & examination grading engine, student-parent communication, and attendance logging.',
+      category: 'ERP & DMS',
+      impact: 'Digitized academic operations & fee collections across multi-branch campuses',
+      techStack: ['Laravel', 'React.js', 'MySQL', 'Payment Gateway', 'REST APIs', 'RBAC'],
+      featured: true,
+      isEnterprise: true,
+      statusBadge: 'Institutional ERP'
+    },
+    {
+      id: 'hospital-management-erp',
+      title: 'Hospital Management ERP (HMS)',
+      description: 'Robust Healthcare & Hospital Management System (HMS). Features OPD/IPD patient registration, digital prescription & EMR management, doctor appointment scheduling, bed occupancy allocation, pharmacy inventory, laboratory test reporting, and insurance/TPA billing workflows.',
+      category: 'Healthcare',
+      impact: 'Integrated patient care lifecycle with zero-paperwork digital workflows',
+      techStack: ['Laravel', 'React.js', 'MySQL', 'WebSockets', 'REST APIs', 'RBAC Security'],
+      featured: true,
+      isEnterprise: true,
+      statusBadge: 'Healthcare HMS'
+    },
+    {
+      id: 'real-estate-crm',
+      title: 'Real Estate CRM & Property Management',
+      description: 'High-conversion real estate CRM and sales pipeline solution for property builders, developers, and brokerages. Includes automated multi-portal lead capture, lead scoring, automated WhatsApp/SMS nurture sequences, site visit calendar scheduling, inventory tracking, and broker commission management.',
+      category: 'CRM',
+      impact: 'Accelerated lead conversion rate by 45% with automated WhatsApp follow-ups',
+      techStack: ['Laravel', 'Next.js', 'MySQL', 'WhatsApp Cloud API', 'REST APIs', 'RBAC'],
+      featured: true,
+      isEnterprise: true,
+      statusBadge: 'Enterprise CRM'
+    },
+
+    // --- 2. LIVE PRODUCTION WEB APPS & SAAS ---
     {
       id: 'lawrence-classes',
       title: 'Lawrence Classes',
@@ -308,51 +443,65 @@ export const resumeData = {
 
   skillCategories: [
     {
-      title: 'Backend & AI Integration',
+      title: 'Backend & Enterprise Architecture',
       skills: [
         { name: 'PHP & Laravel Framework', level: 98 },
+        { name: 'Enterprise ERP & CRM Architecture', level: 95 },
+        { name: 'Next.js & Node.js Backend', level: 90 },
         { name: 'Inertia.js (Laravel SPA Adapter)', level: 95 },
-        { name: 'Next.js & Node.js', level: 90 },
         { name: 'AI APIs (OpenAI, Claude, Gemini)', level: 88 },
-        { name: 'CodeIgniter', level: 85 },
         { name: 'RESTful APIs & Microservices', level: 95 }
       ]
     },
     {
-      title: 'Frontend Technologies',
+      title: 'Mobile App Development (React Native)',
       skills: [
-        { name: 'React.js', level: 95 },
-        { name: 'Inertia.js', level: 95 },
-        { name: 'Next.js', level: 90 },
-        { name: 'JavaScript (ES6+)', level: 92 },
-        { name: 'Alpine.js', level: 90 },
-        { name: 'Tailwind CSS & HTML5/CSS3', level: 95 }
+        { name: 'React Native (iOS & Android)', level: 92 },
+        { name: 'Expo Framework & CLI', level: 90 },
+        { name: 'Native Hardware APIs & Push Notifications', level: 88 },
+        { name: 'Offline SQLite & Local Storage Sync', level: 90 },
+        { name: 'Mobile UI/UX & Tailwind / NativeWind', level: 92 },
+        { name: 'State Management (Redux / Zustand)', level: 90 }
       ]
     },
     {
-      title: 'Databases & Storage',
+      title: 'Frontend & Modern Web',
       skills: [
-        { name: 'MySQL (Query Optimization)', level: 95 },
-        { name: 'MongoDB', level: 82 },
-        { name: 'SQL Schema Design', level: 92 }
+        { name: 'React.js', level: 95 },
+        { name: 'Next.js 15 & SSR', level: 90 },
+        { name: 'Tailwind CSS & Modern CSS3', level: 95 },
+        { name: 'JavaScript (ES6+) & TypeScript', level: 92 },
+        { name: 'Alpine.js & jQuery', level: 90 },
+        { name: 'Responsive Web Design', level: 96 }
+      ]
+    },
+    {
+      title: 'ERP & Business Systems Engineering',
+      skills: [
+        { name: 'HRMS & Automated Payroll Systems', level: 95 },
+        { name: 'Multi-Warehouse Inventory & Logistics', level: 92 },
+        { name: 'Real Estate & Sales CRM Pipelines', level: 95 },
+        { name: 'Hospital Management Systems (HMS)', level: 90 },
+        { name: 'School & College Campus ERP', level: 92 },
+        { name: 'Role-Based Access Control (RBAC)', level: 98 }
+      ]
+    },
+    {
+      title: 'Databases, Caching & Performance',
+      skills: [
+        { name: 'MySQL (Query Optimization & Indexing)', level: 95 },
+        { name: 'Redis (Caching & Queues)', level: 88 },
+        { name: 'High-Concurrency Database Schemas', level: 94 },
+        { name: 'MongoDB & NoSQL', level: 82 }
       ]
     },
     {
       title: 'DevOps & Development Tools',
       skills: [
         { name: 'Git / GitHub / GitLab / Bitbucket', level: 95 },
-        { name: 'Docker & Server Deployment', level: 82 },
-        { name: 'Composer & NPM', level: 92 },
-        { name: 'Agile / Jira / Asana', level: 90 }
-      ]
-    },
-    {
-      title: 'Soft Skills & Leadership',
-      skills: [
-        { name: 'Technical Leadership', level: 92 },
-        { name: 'Team Collaboration', level: 95 },
-        { name: 'Problem Solving', level: 98 },
-        { name: 'Agile & Client Relations', level: 92 }
+        { name: 'Stripe & Razorpay Payment Gateways', level: 94 },
+        { name: 'Docker & Server Deployment (Linux/Nginx)', level: 85 },
+        { name: 'Composer, NPM & Mobile Build Pipelines', level: 92 }
       ]
     }
   ] as SkillCategory[]
